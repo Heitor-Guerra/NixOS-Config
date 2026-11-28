@@ -32,6 +32,7 @@ in
       firefox
       _7zz
       steam
+      obsidian
 
       fd
       dust
