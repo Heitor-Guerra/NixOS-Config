@@ -3,6 +3,7 @@
 let
   vars = import ./profile-vars.nix { inherit pkgs; };
   languages = vars.languages;
+  noteriv = pkgs.callPackage ./packages/noteriv.nix { };
 
   languagePackages = lib.unique (
     builtins.concatLists (
@@ -25,14 +26,13 @@ in
 
   # Basic packages you want available in your user environment globally
   home.packages =
-    with pkgs;
-    [
+    [ noteriv ]
+    ++ (with pkgs; [
       nerd-fonts.jetbrains-mono
       kdePackages.breeze
       firefox
       _7zz
       steam
-      obsidian
 
       fd
       dust
@@ -41,7 +41,7 @@ in
       eza
       bat
       wl-clipboard
-    ]
+    ])
     ++ languagePackages;
 
   xdg.userDirs = {
