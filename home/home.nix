@@ -16,9 +16,9 @@ in
     ./packages/fastfetch.nix
     ./packages/foot.nix
     ./packages/git.nix
-    ./packages/gram.nix
     ./packages/helix.nix
     ./packages/yazi.nix
+    ./packages/zed.nix
     ./packages/zsh.nix
     ./niri/niri.nix
   ];

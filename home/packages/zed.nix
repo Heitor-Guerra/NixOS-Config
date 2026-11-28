@@ -9,28 +9,23 @@ let
       name = language.lsp;
       value = {
         binary = {
-          enable_auto_updates = true;
-          allow_binary_download = true;
           arguments = language.arguments or [ ];
         };
+
         settings = language.settings or { };
-        enable_lsp_tasks = true;
       };
     }) (builtins.filter (language: language ? lsp) (builtins.attrValues languages))
   );
 in
 {
-  programs.gram = {
+  programs.zed-editor = {
     enable = true;
 
-    settings = {
-      node = {
-        ignore_system_version = true;
-        allow_prettier_download = true;
-        allow_npm_install = true;
-        allow_binary_download = true;
-      };
+    extensions = [
+      "catppuccin"
+    ];
 
+    userSettings = {
       tab_bar.show = true;
 
       title_bar = {
@@ -38,20 +33,18 @@ in
         show_onboarding_banner = false;
         show_project_items = true;
         show_branch_name = true;
-        show_branch_icon = true;
       };
 
       status_bar = {
         active_language_button = false;
-        active_file = false;
-        show = true;
         cursor_position_button = false;
       };
 
       search.button = false;
       tab_size = 4;
-      smooth_scroll.enabled = true;
       autosave = "on_window_change";
+      auto_signature_help = true;
+      auto_update = false;
       format_on_save = "on";
       ui_font_weight = 300.0;
       buffer_font_weight = 300.0;
@@ -68,11 +61,16 @@ in
         hide_gitignore = false;
         button = true;
         file_icons = true;
-        folder_icons = true;
       };
 
-      base_keymap = "Minimal";
+      base_keymap = "Zed";
       buffer_font_size = 13.0;
+
+      telemetry = {
+        diagnostics = false;
+        metrics = false;
+        anthropic_retention = false;
+      };
 
       theme = {
         mode = "dark";
@@ -81,7 +79,7 @@ in
       };
     };
 
-    keymaps = [
+    userKeymaps = [
       {
         context = "Workspace";
         bindings."ctrl-s" = "workspace::Save";
