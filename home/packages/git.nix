@@ -14,7 +14,7 @@
         };
 
         core = {
-          editor = "nvim";
+          editor = "hx";
           pager = "less -FRX";
         };
 

@@ -14,22 +14,23 @@ let
   };
 
   # Reuse the official icon shipped inside the AppImage.
-  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+  appimageContents = appimageTools.extract { inherit pname version src; };
 in
 appimageTools.wrapType2 {
   inherit pname version src;
 
   # Tauri's Linux runtime expects WebKitGTK and the libraries below.
   # The AppImage wrapper supplies them inside its FHS environment.
-  extraPkgs = pkgs: with pkgs; [
-    webkitgtk_4_1
-    libsoup_3
-    glib-networking
-    libayatana-appindicator
-    librsvg
-    libgpg-error
-    libgcrypt
-  ];
+  extraPkgs =
+    pkgs: with pkgs; [
+      webkitgtk_4_1
+      libsoup_3
+      glib-networking
+      libayatana-appindicator
+      librsvg
+      libgpg-error
+      libgcrypt
+    ];
 
   extraInstallCommands = ''
     mkdir -p "$out/share/applications" "$out/share/icons/hicolor/512x512/apps"
