@@ -2,15 +2,17 @@
   lib,
   appimageTools,
   fetchurl,
+  makeWrapper,
+  wayland,
 }:
 
 let
   pname = "noteriv";
-  version = "3.0.7";
+  version = "3.2.1";
 
   src = fetchurl {
     url = "https://github.com/thejacedev/Noteriv/releases/download/v${version}/Noteriv_${version}_amd64.AppImage";
-    hash = "sha256-Lnz5pQaC3zI35VNGZw2PoYfT7bj6l+IKkotmk4MisF0=";
+    hash = "sha256-VS1cjNedIiAr/F+WWMb+wvY4haj5nP+2tiUJmLms/ns=";
   };
 
   # Reuse the official icon shipped inside the AppImage.
@@ -18,6 +20,8 @@ let
 in
 appimageTools.wrapType2 {
   inherit pname version src;
+
+  nativeBuildInputs = [ makeWrapper ];
 
   # Tauri's Linux runtime expects WebKitGTK and the libraries below.
   # The AppImage wrapper supplies them inside its FHS environment.
@@ -30,9 +34,17 @@ appimageTools.wrapType2 {
       librsvg
       libgpg-error
       libgcrypt
+      wayland
     ];
 
   extraInstallCommands = ''
+    # wrapType2 creates the launcher as $out/bin/noteriv.
+    # Preload NixOS's Wayland client library to avoid the EGL_BAD_PARAMETER
+    # failure caused by the older copy bundled in the AppImage.
+    wrapProgram "$out/bin/${pname}" \
+      --prefix LD_PRELOAD : \
+      "${lib.getLib wayland}/lib/libwayland-client.so.0"
+
     mkdir -p "$out/share/applications" "$out/share/icons/hicolor/512x512/apps"
 
     # AppImages normally expose their application icon as .DirIcon.
