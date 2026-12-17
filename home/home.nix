@@ -20,29 +20,31 @@ in
     ./packages/helix.nix
     ./packages/yazi.nix
     ./packages/zed.nix
+    ./packages/zellij.nix
     ./packages/zsh.nix
     ./niri/niri.nix
   ];
 
   # Basic packages you want available in your user environment globally
-  home.packages =
-    [ noteriv ]
-    ++ (with pkgs; [
-      nerd-fonts.jetbrains-mono
-      kdePackages.breeze
-      firefox
-      _7zz
-      steam
+  home.packages = [
+    noteriv
+  ]
+  ++ (with pkgs; [
+    nerd-fonts.jetbrains-mono
+    kdePackages.breeze
+    firefox
+    _7zz
+    steam
 
-      fd
-      dust
-      duf
-      ripgrep
-      eza
-      bat
-      wl-clipboard
-    ])
-    ++ languagePackages;
+    fd
+    dust
+    duf
+    ripgrep
+    eza
+    bat
+    wl-clipboard
+  ])
+  ++ languagePackages;
 
   xdg.userDirs = {
     enable = true;
